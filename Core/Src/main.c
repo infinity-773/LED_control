@@ -155,7 +155,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
             PC8_state = HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_8);
     }
     if (PC8_state != PC8_last_state && PC8_state == GPIO_PIN_SET) {
-        HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_12);
+        HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
         PC8_last_state = PC8_state; //update last state
     }else if (PC8_state != PC8_last_state && PC8_state == GPIO_PIN_RESET) {
         PC8_last_state = PC8_state; //update last state
@@ -165,7 +165,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
     if (htim->Instance == TIM6) {
-        HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
+        HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_12);
     }
 }
 
