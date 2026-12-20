@@ -90,6 +90,7 @@ int main(void)
   MX_TIM2_Init();
   MX_TIM6_Init();
   /* USER CODE BEGIN 2 */
+  HAL_TIM_Base_Start_IT(&htim6);
 
   /* USER CODE END 2 */
 
@@ -158,6 +159,13 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
         PC8_last_state = PC8_state; //update last state
     }else if (PC8_state != PC8_last_state && PC8_state == GPIO_PIN_RESET) {
         PC8_last_state = PC8_state; //update last state
+    }
+}
+
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+    if (htim->Instance == TIM6) {
+        HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
     }
 }
 
