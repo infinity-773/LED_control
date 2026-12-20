@@ -56,6 +56,11 @@ void SystemClock_Config(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 
+static uint16_t last_edge_val = 0;
+static uint8_t  last_edge_was_rise = 0;
+uint16_t period = 0;
+float duty = 0;
+
 /* USER CODE END 0 */
 
 /**
@@ -66,6 +71,11 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
+
+  HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_4);
+
+  HAL_TIM_IC_Start_IT(&htim3, TIM_CHANNEL_1);
+  HAL_TIM_IC_Start_IT(&htim3, TIM_CHANNEL_2);
 
   /* USER CODE END 1 */
 
@@ -157,6 +167,38 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
     if (PC8_state != PC8_last_state && PC8_state == GPIO_PIN_SET) {
         HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_12);
         PC8_last_state = PC8_state; //update last state
+    }
+}
+
+void HAL_TIM_IC_CaptureCallback(TIM_HandleTypeDef *htim)
+{
+    if (htim->Instance == TIM3)
+    {
+        uint16_t now = 0;
+        if (htim->Channel == HAL_TIM_ACTIVE_CHANNEL_1)      // 上升沿
+        {
+            now = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_1);
+            if (last_edge_was_rise)
+            {
+                // 两个上升沿之间 = 周期
+                period = now - last_edge_val;
+                
+            }
+            last_edge_val = now;
+            last_edge_was_rise = 1;
+        }
+        else if (htim->Channel == HAL_TIM_ACTIVE_CHANNEL_2) // 下降沿
+        {
+            now = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_2);
+            if (last_edge_was_rise)
+            {
+                // 上升沿到下降沿 = 高电平时间
+                uint16_t high = now - last_edge_val;
+                duty = (float)high / period * 100; // 计算占空比
+            }
+            last_edge_val = now;
+            last_edge_was_rise = 0;
+        }
     }
 }
 
