@@ -13,6 +13,12 @@
 },
 {
   "directory": "F:/冬训/week1/LED_control/build/Debug",
+  "command": "T:\\bin\\arm-none-eabi-gcc.exe -DDEBUG -DSTM32F103xE -DUSE_HAL_DRIVER -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Core/Inc -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Drivers/CMSIS/Device/ST/STM32F1xx/Include -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Drivers/CMSIS/Include  -mcpu=cortex-m3  -Wall -fdata-sections -ffunction-sections -fstack-usage -O0 -g3 -std=gnu11 -o CMakeFiles\\LED_control.dir\\Core\\Src\\tim.c.obj -c F:\\冬训\\week1\\LED_control\\Core\\Src\\tim.c",
+  "file": "F:/冬训/week1/LED_control/Core/Src/tim.c",
+  "output": "F:/冬训/week1/LED_control/build/Debug/CMakeFiles/LED_control.dir/Core/Src/tim.c.obj"
+},
+{
+  "directory": "F:/冬训/week1/LED_control/build/Debug",
   "command": "T:\\bin\\arm-none-eabi-gcc.exe -DDEBUG -DSTM32F103xE -DUSE_HAL_DRIVER -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Core/Inc -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Drivers/CMSIS/Device/ST/STM32F1xx/Include -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Drivers/CMSIS/Include  -mcpu=cortex-m3  -Wall -fdata-sections -ffunction-sections -fstack-usage -O0 -g3 -std=gnu11 -o CMakeFiles\\LED_control.dir\\Core\\Src\\stm32f1xx_it.c.obj -c F:\\冬训\\week1\\LED_control\\Core\\Src\\stm32f1xx_it.c",
   "file": "F:/冬训/week1/LED_control/Core/Src/stm32f1xx_it.c",
   "output": "F:/冬训/week1/LED_control/build/Debug/CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_it.c.obj"
@@ -52,6 +58,18 @@
   "command": "T:\\bin\\arm-none-eabi-gcc.exe -DDEBUG -DSTM32F103xE -DUSE_HAL_DRIVER -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Core/Inc -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Drivers/CMSIS/Device/ST/STM32F1xx/Include -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Drivers/CMSIS/Include  -mcpu=cortex-m3  -Wall -fdata-sections -ffunction-sections -fstack-usage -O0 -g3 -std=gnu11 -o cmake\\stm32cubemx\\CMakeFiles\\STM32_Drivers.dir\\__\\__\\Drivers\\STM32F1xx_HAL_Driver\\Src\\stm32f1xx_hal_gpio_ex.c.obj -c F:\\冬训\\week1\\LED_control\\Drivers\\STM32F1xx_HAL_Driver\\Src\\stm32f1xx_hal_gpio_ex.c",
   "file": "F:/冬训/week1/LED_control/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c",
   "output": "F:/冬训/week1/LED_control/build/Debug/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c.obj"
+},
+{
+  "directory": "F:/冬训/week1/LED_control/build/Debug",
+  "command": "T:\\bin\\arm-none-eabi-gcc.exe -DDEBUG -DSTM32F103xE -DUSE_HAL_DRIVER -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Core/Inc -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Drivers/CMSIS/Device/ST/STM32F1xx/Include -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Drivers/CMSIS/Include  -mcpu=cortex-m3  -Wall -fdata-sections -ffunction-sections -fstack-usage -O0 -g3 -std=gnu11 -o cmake\\stm32cubemx\\CMakeFiles\\STM32_Drivers.dir\\__\\__\\Drivers\\STM32F1xx_HAL_Driver\\Src\\stm32f1xx_hal_tim.c.obj -c F:\\冬训\\week1\\LED_control\\Drivers\\STM32F1xx_HAL_Driver\\Src\\stm32f1xx_hal_tim.c",
+  "file": "F:/冬训/week1/LED_control/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c",
+  "output": "F:/冬训/week1/LED_control/build/Debug/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.obj"
+},
+{
+  "directory": "F:/冬训/week1/LED_control/build/Debug",
+  "command": "T:\\bin\\arm-none-eabi-gcc.exe -DDEBUG -DSTM32F103xE -DUSE_HAL_DRIVER -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Core/Inc -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Drivers/CMSIS/Device/ST/STM32F1xx/Include -IF:/冬训/week1/LED_control/cmake/stm32cubemx/../../Drivers/CMSIS/Include  -mcpu=cortex-m3  -Wall -fdata-sections -ffunction-sections -fstack-usage -O0 -g3 -std=gnu11 -o cmake\\stm32cubemx\\CMakeFiles\\STM32_Drivers.dir\\__\\__\\Drivers\\STM32F1xx_HAL_Driver\\Src\\stm32f1xx_hal_tim_ex.c.obj -c F:\\冬训\\week1\\LED_control\\Drivers\\STM32F1xx_HAL_Driver\\Src\\stm32f1xx_hal_tim_ex.c",
+  "file": "F:/冬训/week1/LED_control/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c",
+  "output": "F:/冬训/week1/LED_control/build/Debug/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.obj"
 },
 {
   "directory": "F:/冬训/week1/LED_control/build/Debug",
