@@ -1,0 +1,6 @@
+F:/冬训/week1/LED_control/build/CMakeFiles/LED_control.dir
+F:/冬训/week1/LED_control/build/CMakeFiles/edit_cache.dir
+F:/冬训/week1/LED_control/build/CMakeFiles/rebuild_cache.dir
+F:/冬训/week1/LED_control/build/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir
+F:/冬训/week1/LED_control/build/cmake/stm32cubemx/CMakeFiles/edit_cache.dir
+F:/冬训/week1/LED_control/build/cmake/stm32cubemx/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"F:/\u51ac\u8bad/week1/LED_control/build/cmake_install.cmake",
+		"F:/\u51ac\u8bad/week1/LED_control/build/cmake/stm32cubemx/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
