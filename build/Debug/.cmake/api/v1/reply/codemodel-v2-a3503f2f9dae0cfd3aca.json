@@ -78,14 +78,14 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "LED_control::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-LED_control-Debug-34f3c7d21c1b89357272.json",
+					"jsonFile" : "target-LED_control-Debug-941e071f55d92248335f.json",
 					"name" : "LED_control",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 1,
 					"id" : "STM32_Drivers::@768a070a0fe75716b479",
-					"jsonFile" : "target-STM32_Drivers-Debug-843fbef9855977533667.json",
+					"jsonFile" : "target-STM32_Drivers-Debug-df769338978c5f20626e.json",
 					"name" : "STM32_Drivers",
 					"projectIndex" : 0
 				}

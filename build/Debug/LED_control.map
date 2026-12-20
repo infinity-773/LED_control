@@ -2170,7 +2170,7 @@ LOAD T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtn.o
                 0x08000000                g_pfnVectors
                 0x080001e4                        . = ALIGN (0x4)
 
-.text           0x080001e4     0x123c
+.text           0x080001e4     0x1258
                 0x080001e4                        . = ALIGN (0x4)
  *(.text)
  .text          0x080001e4       0x40 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtbegin.o
@@ -2246,200 +2246,200 @@ LOAD T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtn.o
                 0x080010c6       0x8a CMakeFiles/LED_control.dir/Core/Src/main.c.obj
                 0x080010c6                SystemClock_Config
  .text.HAL_GPIO_EXTI_Callback
-                0x08001150       0x60 CMakeFiles/LED_control.dir/Core/Src/main.c.obj
+                0x08001150       0x7c CMakeFiles/LED_control.dir/Core/Src/main.c.obj
                 0x08001150                HAL_GPIO_EXTI_Callback
  .text.Error_Handler
-                0x080011b0        0xc CMakeFiles/LED_control.dir/Core/Src/main.c.obj
-                0x080011b0                Error_Handler
+                0x080011cc        0xc CMakeFiles/LED_control.dir/Core/Src/main.c.obj
+                0x080011cc                Error_Handler
  .text.MX_GPIO_Init
-                0x080011bc       0xdc CMakeFiles/LED_control.dir/Core/Src/gpio.c.obj
-                0x080011bc                MX_GPIO_Init
+                0x080011d8       0xdc CMakeFiles/LED_control.dir/Core/Src/gpio.c.obj
+                0x080011d8                MX_GPIO_Init
  .text.NMI_Handler
-                0x08001298        0x8 CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_it.c.obj
-                0x08001298                NMI_Handler
+                0x080012b4        0x8 CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_it.c.obj
+                0x080012b4                NMI_Handler
  .text.HardFault_Handler
-                0x080012a0        0x8 CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_it.c.obj
-                0x080012a0                HardFault_Handler
+                0x080012bc        0x8 CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_it.c.obj
+                0x080012bc                HardFault_Handler
  .text.MemManage_Handler
-                0x080012a8        0x8 CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_it.c.obj
-                0x080012a8                MemManage_Handler
+                0x080012c4        0x8 CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_it.c.obj
+                0x080012c4                MemManage_Handler
  .text.BusFault_Handler
-                0x080012b0        0x8 CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_it.c.obj
-                0x080012b0                BusFault_Handler
+                0x080012cc        0x8 CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_it.c.obj
+                0x080012cc                BusFault_Handler
  .text.UsageFault_Handler
-                0x080012b8        0x8 CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_it.c.obj
-                0x080012b8                UsageFault_Handler
+                0x080012d4        0x8 CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_it.c.obj
+                0x080012d4                UsageFault_Handler
  .text.SVC_Handler
-                0x080012c0        0xc CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_it.c.obj
-                0x080012c0                SVC_Handler
+                0x080012dc        0xc CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_it.c.obj
+                0x080012dc                SVC_Handler
  .text.DebugMon_Handler
-                0x080012cc        0xc CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_it.c.obj
-                0x080012cc                DebugMon_Handler
+                0x080012e8        0xc CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_it.c.obj
+                0x080012e8                DebugMon_Handler
  .text.PendSV_Handler
-                0x080012d8        0xc CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_it.c.obj
-                0x080012d8                PendSV_Handler
+                0x080012f4        0xc CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_it.c.obj
+                0x080012f4                PendSV_Handler
  .text.SysTick_Handler
-                0x080012e4        0xc CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_it.c.obj
-                0x080012e4                SysTick_Handler
+                0x08001300        0xc CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_it.c.obj
+                0x08001300                SysTick_Handler
  .text.EXTI9_5_IRQHandler
-                0x080012f0       0x10 CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_it.c.obj
-                0x080012f0                EXTI9_5_IRQHandler
+                0x0800130c       0x10 CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_it.c.obj
+                0x0800130c                EXTI9_5_IRQHandler
  .text.HAL_MspInit
-                0x08001300       0x64 CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_hal_msp.c.obj
-                0x08001300                HAL_MspInit
+                0x0800131c       0x64 CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_hal_msp.c.obj
+                0x0800131c                HAL_MspInit
  .text.Reset_Handler
-                0x08001364       0x48 CMakeFiles/LED_control.dir/startup_stm32f103xe.s.obj
-                0x08001364                Reset_Handler
+                0x08001380       0x48 CMakeFiles/LED_control.dir/startup_stm32f103xe.s.obj
+                0x08001380                Reset_Handler
  .text.Default_Handler
-                0x080013ac        0x2 CMakeFiles/LED_control.dir/startup_stm32f103xe.s.obj
-                0x080013ac                RTC_Alarm_IRQHandler
-                0x080013ac                EXTI2_IRQHandler
-                0x080013ac                TIM8_TRG_COM_IRQHandler
-                0x080013ac                TIM8_CC_IRQHandler
-                0x080013ac                TIM1_CC_IRQHandler
-                0x080013ac                TIM6_IRQHandler
-                0x080013ac                PVD_IRQHandler
-                0x080013ac                SDIO_IRQHandler
-                0x080013ac                EXTI3_IRQHandler
-                0x080013ac                EXTI0_IRQHandler
-                0x080013ac                I2C2_EV_IRQHandler
-                0x080013ac                ADC1_2_IRQHandler
-                0x080013ac                SPI1_IRQHandler
-                0x080013ac                TAMPER_IRQHandler
-                0x080013ac                TIM8_UP_IRQHandler
-                0x080013ac                DMA2_Channel2_IRQHandler
-                0x080013ac                DMA1_Channel4_IRQHandler
-                0x080013ac                USART3_IRQHandler
-                0x080013ac                RTC_IRQHandler
-                0x080013ac                DMA1_Channel7_IRQHandler
-                0x080013ac                CAN1_RX1_IRQHandler
-                0x080013ac                UART5_IRQHandler
-                0x080013ac                ADC3_IRQHandler
-                0x080013ac                TIM4_IRQHandler
-                0x080013ac                DMA2_Channel1_IRQHandler
-                0x080013ac                I2C1_EV_IRQHandler
-                0x080013ac                DMA1_Channel6_IRQHandler
-                0x080013ac                UART4_IRQHandler
-                0x080013ac                TIM3_IRQHandler
-                0x080013ac                RCC_IRQHandler
-                0x080013ac                TIM1_TRG_COM_IRQHandler
-                0x080013ac                DMA1_Channel1_IRQHandler
-                0x080013ac                Default_Handler
-                0x080013ac                EXTI15_10_IRQHandler
-                0x080013ac                TIM7_IRQHandler
-                0x080013ac                TIM5_IRQHandler
-                0x080013ac                SPI2_IRQHandler
-                0x080013ac                DMA1_Channel5_IRQHandler
-                0x080013ac                EXTI4_IRQHandler
-                0x080013ac                USB_LP_CAN1_RX0_IRQHandler
-                0x080013ac                USB_HP_CAN1_TX_IRQHandler
-                0x080013ac                DMA1_Channel3_IRQHandler
-                0x080013ac                FSMC_IRQHandler
-                0x080013ac                TIM1_UP_IRQHandler
-                0x080013ac                WWDG_IRQHandler
-                0x080013ac                TIM2_IRQHandler
-                0x080013ac                TIM1_BRK_IRQHandler
-                0x080013ac                EXTI1_IRQHandler
-                0x080013ac                DMA2_Channel4_5_IRQHandler
-                0x080013ac                USART2_IRQHandler
-                0x080013ac                I2C2_ER_IRQHandler
-                0x080013ac                DMA1_Channel2_IRQHandler
-                0x080013ac                TIM8_BRK_IRQHandler
-                0x080013ac                CAN1_SCE_IRQHandler
-                0x080013ac                FLASH_IRQHandler
-                0x080013ac                USART1_IRQHandler
-                0x080013ac                SPI3_IRQHandler
-                0x080013ac                I2C1_ER_IRQHandler
-                0x080013ac                USBWakeUp_IRQHandler
-                0x080013ac                DMA2_Channel3_IRQHandler
- .text.memset   0x080013ae       0x10 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libg_nano.a(libc_a-memset.o)
-                0x080013ae                memset
- *fill*         0x080013be        0x2 
+                0x080013c8        0x2 CMakeFiles/LED_control.dir/startup_stm32f103xe.s.obj
+                0x080013c8                RTC_Alarm_IRQHandler
+                0x080013c8                EXTI2_IRQHandler
+                0x080013c8                TIM8_TRG_COM_IRQHandler
+                0x080013c8                TIM8_CC_IRQHandler
+                0x080013c8                TIM1_CC_IRQHandler
+                0x080013c8                TIM6_IRQHandler
+                0x080013c8                PVD_IRQHandler
+                0x080013c8                SDIO_IRQHandler
+                0x080013c8                EXTI3_IRQHandler
+                0x080013c8                EXTI0_IRQHandler
+                0x080013c8                I2C2_EV_IRQHandler
+                0x080013c8                ADC1_2_IRQHandler
+                0x080013c8                SPI1_IRQHandler
+                0x080013c8                TAMPER_IRQHandler
+                0x080013c8                TIM8_UP_IRQHandler
+                0x080013c8                DMA2_Channel2_IRQHandler
+                0x080013c8                DMA1_Channel4_IRQHandler
+                0x080013c8                USART3_IRQHandler
+                0x080013c8                RTC_IRQHandler
+                0x080013c8                DMA1_Channel7_IRQHandler
+                0x080013c8                CAN1_RX1_IRQHandler
+                0x080013c8                UART5_IRQHandler
+                0x080013c8                ADC3_IRQHandler
+                0x080013c8                TIM4_IRQHandler
+                0x080013c8                DMA2_Channel1_IRQHandler
+                0x080013c8                I2C1_EV_IRQHandler
+                0x080013c8                DMA1_Channel6_IRQHandler
+                0x080013c8                UART4_IRQHandler
+                0x080013c8                TIM3_IRQHandler
+                0x080013c8                RCC_IRQHandler
+                0x080013c8                TIM1_TRG_COM_IRQHandler
+                0x080013c8                DMA1_Channel1_IRQHandler
+                0x080013c8                Default_Handler
+                0x080013c8                EXTI15_10_IRQHandler
+                0x080013c8                TIM7_IRQHandler
+                0x080013c8                TIM5_IRQHandler
+                0x080013c8                SPI2_IRQHandler
+                0x080013c8                DMA1_Channel5_IRQHandler
+                0x080013c8                EXTI4_IRQHandler
+                0x080013c8                USB_LP_CAN1_RX0_IRQHandler
+                0x080013c8                USB_HP_CAN1_TX_IRQHandler
+                0x080013c8                DMA1_Channel3_IRQHandler
+                0x080013c8                FSMC_IRQHandler
+                0x080013c8                TIM1_UP_IRQHandler
+                0x080013c8                WWDG_IRQHandler
+                0x080013c8                TIM2_IRQHandler
+                0x080013c8                TIM1_BRK_IRQHandler
+                0x080013c8                EXTI1_IRQHandler
+                0x080013c8                DMA2_Channel4_5_IRQHandler
+                0x080013c8                USART2_IRQHandler
+                0x080013c8                I2C2_ER_IRQHandler
+                0x080013c8                DMA1_Channel2_IRQHandler
+                0x080013c8                TIM8_BRK_IRQHandler
+                0x080013c8                CAN1_SCE_IRQHandler
+                0x080013c8                FLASH_IRQHandler
+                0x080013c8                USART1_IRQHandler
+                0x080013c8                SPI3_IRQHandler
+                0x080013c8                I2C1_ER_IRQHandler
+                0x080013c8                USBWakeUp_IRQHandler
+                0x080013c8                DMA2_Channel3_IRQHandler
+ .text.memset   0x080013ca       0x10 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libg_nano.a(libc_a-memset.o)
+                0x080013ca                memset
+ *fill*         0x080013da        0x2 
  .text.__libc_init_array
-                0x080013c0       0x48 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libg_nano.a(libc_a-init.o)
-                0x080013c0                __libc_init_array
+                0x080013dc       0x48 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libg_nano.a(libc_a-init.o)
+                0x080013dc                __libc_init_array
  *(.glue_7)
- .glue_7        0x08001408        0x0 linker stubs
+ .glue_7        0x08001424        0x0 linker stubs
  *(.glue_7t)
- .glue_7t       0x08001408        0x0 linker stubs
+ .glue_7t       0x08001424        0x0 linker stubs
  *(.eh_frame)
- .eh_frame      0x08001408        0x0 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtbegin.o
+ .eh_frame      0x08001424        0x0 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtbegin.o
  *(.init)
- .init          0x08001408        0x4 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crti.o
-                0x08001408                _init
- .init          0x0800140c        0x8 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtn.o
+ .init          0x08001424        0x4 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crti.o
+                0x08001424                _init
+ .init          0x08001428        0x8 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtn.o
  *(.fini)
- .fini          0x08001414        0x4 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crti.o
-                0x08001414                _fini
- .fini          0x08001418        0x8 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtn.o
-                0x08001420                        . = ALIGN (0x4)
-                0x08001420                        _etext = .
+ .fini          0x08001430        0x4 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crti.o
+                0x08001430                _fini
+ .fini          0x08001434        0x8 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtn.o
+                0x0800143c                        . = ALIGN (0x4)
+                0x0800143c                        _etext = .
 
-.vfp11_veneer   0x08001420        0x0
- .vfp11_veneer  0x08001420        0x0 linker stubs
+.vfp11_veneer   0x0800143c        0x0
+ .vfp11_veneer  0x0800143c        0x0 linker stubs
 
-.v4_bx          0x08001420        0x0
- .v4_bx         0x08001420        0x0 linker stubs
+.v4_bx          0x0800143c        0x0
+ .v4_bx         0x0800143c        0x0 linker stubs
 
-.iplt           0x08001420        0x0
- .iplt          0x08001420        0x0 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtbegin.o
+.iplt           0x0800143c        0x0
+ .iplt          0x0800143c        0x0 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtbegin.o
 
-.rodata         0x08001420       0x24
-                0x08001420                        . = ALIGN (0x4)
+.rodata         0x0800143c       0x24
+                0x0800143c                        . = ALIGN (0x4)
  *(.rodata)
  *(.rodata*)
  .rodata.AHBPrescTable
-                0x08001420       0x10 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj
-                0x08001420                AHBPrescTable
+                0x0800143c       0x10 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj
+                0x0800143c                AHBPrescTable
  .rodata.aPLLMULFactorTable.1
-                0x08001430       0x10 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj
+                0x0800144c       0x10 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj
  .rodata.aPredivFactorTable.0
-                0x08001440        0x2 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj
-                0x08001444                        . = ALIGN (0x4)
- *fill*         0x08001442        0x2 
+                0x0800145c        0x2 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj
+                0x08001460                        . = ALIGN (0x4)
+ *fill*         0x0800145e        0x2 
 
-.ARM.extab      0x08001444        0x0
-                0x08001444                        . = ALIGN (0x4)
+.ARM.extab      0x08001460        0x0
+                0x08001460                        . = ALIGN (0x4)
  *(.ARM.extab* .gnu.linkonce.armextab.*)
-                0x08001444                        . = ALIGN (0x4)
+                0x08001460                        . = ALIGN (0x4)
 
-.ARM            0x08001444        0x0
-                0x08001444                        . = ALIGN (0x4)
-                0x08001444                        __exidx_start = .
+.ARM            0x08001460        0x0
+                0x08001460                        . = ALIGN (0x4)
+                0x08001460                        __exidx_start = .
  *(.ARM.exidx*)
-                0x08001444                        __exidx_end = .
-                0x08001444                        . = ALIGN (0x4)
+                0x08001460                        __exidx_end = .
+                0x08001460                        . = ALIGN (0x4)
 
-.preinit_array  0x08001444        0x0
-                0x08001444                        . = ALIGN (0x4)
-                0x08001444                        PROVIDE (__preinit_array_start = .)
+.preinit_array  0x08001460        0x0
+                0x08001460                        . = ALIGN (0x4)
+                0x08001460                        PROVIDE (__preinit_array_start = .)
  *(.preinit_array*)
-                0x08001444                        PROVIDE (__preinit_array_end = .)
-                0x08001444                        . = ALIGN (0x4)
+                0x08001460                        PROVIDE (__preinit_array_end = .)
+                0x08001460                        . = ALIGN (0x4)
 
-.init_array     0x08001444        0x4
-                0x08001444                        . = ALIGN (0x4)
-                0x08001444                        PROVIDE (__init_array_start = .)
+.init_array     0x08001460        0x4
+                0x08001460                        . = ALIGN (0x4)
+                0x08001460                        PROVIDE (__init_array_start = .)
  *(SORT_BY_NAME(.init_array.*))
  *(.init_array*)
- .init_array    0x08001444        0x4 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtbegin.o
-                0x08001448                        PROVIDE (__init_array_end = .)
-                0x08001448                        . = ALIGN (0x4)
+ .init_array    0x08001460        0x4 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtbegin.o
+                0x08001464                        PROVIDE (__init_array_end = .)
+                0x08001464                        . = ALIGN (0x4)
 
-.fini_array     0x08001448        0x4
-                0x08001448                        . = ALIGN (0x4)
+.fini_array     0x08001464        0x4
+                0x08001464                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__fini_array_start = .)
  *(SORT_BY_NAME(.fini_array.*))
  *(.fini_array*)
- .fini_array    0x08001448        0x4 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtbegin.o
+ .fini_array    0x08001464        0x4 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtbegin.o
                 [!provide]                        PROVIDE (__fini_array_end = .)
-                0x0800144c                        . = ALIGN (0x4)
-                0x0800144c                        _sidata = LOADADDR (.data)
+                0x08001468                        . = ALIGN (0x4)
+                0x08001468                        _sidata = LOADADDR (.data)
 
-.rel.dyn        0x0800144c        0x0
- .rel.iplt      0x0800144c        0x0 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtbegin.o
+.rel.dyn        0x08001468        0x0
+ .rel.iplt      0x08001468        0x0 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtbegin.o
 
-.data           0x20000000        0xc load address 0x0800144c
+.data           0x20000000       0x14 load address 0x08001468
                 0x20000000                        . = ALIGN (0x4)
                 0x20000000                        _sdata = .
  *(.data)
@@ -2453,18 +2453,22 @@ LOAD T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtn.o
  .data.uwTickFreq
                 0x20000008        0x1 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj
                 0x20000008                uwTickFreq
+ *fill*         0x20000009        0x3 
+ .data.PC8_state.1
+                0x2000000c        0x4 CMakeFiles/LED_control.dir/Core/Src/main.c.obj
+ .data.PC8_last_state.0
+                0x20000010        0x4 CMakeFiles/LED_control.dir/Core/Src/main.c.obj
  *(.RamFunc)
  *(.RamFunc*)
-                0x2000000c                        . = ALIGN (0x4)
- *fill*         0x20000009        0x3 
+                0x20000014                        . = ALIGN (0x4)
 
-.igot.plt       0x2000000c        0x0 load address 0x08001458
- .igot.plt      0x2000000c        0x0 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtbegin.o
+.igot.plt       0x20000014        0x0 load address 0x0800147c
+ .igot.plt      0x20000014        0x0 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtbegin.o
 
-.tdata          0x2000000c        0x0 load address 0x08001458
+.tdata          0x20000014        0x0 load address 0x0800147c
  *(.tdata .tdata.* .gnu.linkonce.td.*)
-                0x2000000c                        . = ALIGN (0x4)
-                0x2000000c                        _edata = .
+                0x20000014                        . = ALIGN (0x4)
+                0x20000014                        _edata = .
                 [!provide]                        PROVIDE (__data_end = .)
                 [!provide]                        PROVIDE (__tdata_end = .)
                 [!provide]                        PROVIDE (__tdata_start = ADDR (.tdata))
@@ -2478,11 +2482,11 @@ LOAD T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtn.o
                 [!provide]                        PROVIDE (__data_source_end = __tdata_source_end)
                 [!provide]                        PROVIDE (__data_source_size = (__data_source_end - __data_source))
 
-.tbss           0x2000000c        0x0 load address 0x08001458
-                0x2000000c                        _sbss = .
-                0x2000000c                        __bss_start__ = _sbss
+.tbss           0x20000014        0x0 load address 0x0800147c
+                0x20000014                        _sbss = .
+                0x20000014                        __bss_start__ = _sbss
  *(.tbss .tbss.*)
-                0x2000000c                        . = ALIGN (0x4)
+                0x20000014                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__tbss_end = .)
                 [!provide]                        PROVIDE (__tbss_start = ADDR (.tbss))
                 [!provide]                        PROVIDE (__tbss_size = (__tbss_end - __tbss_start))
@@ -2495,16 +2499,12 @@ LOAD T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtn.o
                 [!provide]                        PROVIDE (__arm32_tls_tcb_offset = MAX (0x8, __tls_align))
                 [!provide]                        PROVIDE (__arm64_tls_tcb_offset = MAX (0x10, __tls_align))
 
-.bss            0x2000000c       0x28 load address 0x08001458
+.bss            0x20000014       0x20 load address 0x0800147c
  *(.bss)
- .bss           0x2000000c       0x1c T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtbegin.o
+ .bss           0x20000014       0x1c T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtbegin.o
  *(.bss*)
- .bss.uwTick    0x20000028        0x4 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj
-                0x20000028                uwTick
- .bss.PC8_state.1
-                0x2000002c        0x4 CMakeFiles/LED_control.dir/Core/Src/main.c.obj
- .bss.PC8_last_state.0
-                0x20000030        0x4 CMakeFiles/LED_control.dir/Core/Src/main.c.obj
+ .bss.uwTick    0x20000030        0x4 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj
+                0x20000030                uwTick
  *(COMMON)
                 0x20000034                        . = ALIGN (0x4)
                 0x20000034                        _ebss = .
@@ -2515,7 +2515,7 @@ LOAD T:/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7-m/nofp/crtn.o
                 [!provide]                        PROVIDE (__bss_size = (__bss_end - __bss_start))
 
 ._user_heap_stack
-                0x20000034      0x604 load address 0x08001458
+                0x20000034      0x604 load address 0x0800147c
                 0x20000038                        . = ALIGN (0x8)
  *fill*         0x20000034        0x4 
                 [!provide]                        PROVIDE (end = .)
@@ -2706,19 +2706,19 @@ LOAD linker stubs
  .debug_macro   0x00017795      0x198 CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_it.c.obj
  .debug_macro   0x0001792d      0x18e CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_hal_msp.c.obj
 
-.debug_line     0x00000000     0x48d0
+.debug_line     0x00000000     0x48ea
  .debug_line    0x00000000      0x600 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj
  .debug_line    0x00000600      0x834 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj
  .debug_line    0x00000e34      0xcea cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj
  .debug_line    0x00001b1e      0x8b3 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.obj
  .debug_line    0x000023d1      0x9fb cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.obj
- .debug_line    0x00002dcc      0x63d CMakeFiles/LED_control.dir/Core/Src/main.c.obj
- .debug_line    0x00003409      0x59d CMakeFiles/LED_control.dir/Core/Src/gpio.c.obj
- .debug_line    0x000039a6      0x648 CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_it.c.obj
- .debug_line    0x00003fee      0x582 CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_hal_msp.c.obj
- .debug_line    0x00004570       0x79 CMakeFiles/LED_control.dir/startup_stm32f103xe.s.obj
- .debug_line    0x000045e9      0x17e T:/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libg_nano.a(libc_a-memset.o)
- .debug_line    0x00004767      0x169 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libg_nano.a(libc_a-init.o)
+ .debug_line    0x00002dcc      0x657 CMakeFiles/LED_control.dir/Core/Src/main.c.obj
+ .debug_line    0x00003423      0x59d CMakeFiles/LED_control.dir/Core/Src/gpio.c.obj
+ .debug_line    0x000039c0      0x648 CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_it.c.obj
+ .debug_line    0x00004008      0x582 CMakeFiles/LED_control.dir/Core/Src/stm32f1xx_hal_msp.c.obj
+ .debug_line    0x0000458a       0x79 CMakeFiles/LED_control.dir/startup_stm32f103xe.s.obj
+ .debug_line    0x00004603      0x17e T:/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libg_nano.a(libc_a-memset.o)
+ .debug_line    0x00004781      0x169 T:/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp\libg_nano.a(libc_a-init.o)
 
 .debug_str      0x00000000    0x8a2f7
  .debug_str     0x00000000    0x8a2f7 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj
