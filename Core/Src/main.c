@@ -56,10 +56,13 @@ void SystemClock_Config(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 
-static uint16_t last_edge_val = 0;
+static uint16_t last_edge_high = 0;
+static uint16_t last_edge_low = 0;
 static uint8_t  last_edge_was_rise = 0;
 uint16_t period = 0;
 float duty = 0;
+int high = 0;
+int low = 0;
 
 /* USER CODE END 0 */
 
@@ -72,10 +75,6 @@ int main(void)
 
   /* USER CODE BEGIN 1 */
 
-  HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_4);
-
-  HAL_TIM_IC_Start_IT(&htim3, TIM_CHANNEL_1);
-  HAL_TIM_IC_Start_IT(&htim3, TIM_CHANNEL_2);
 
   /* USER CODE END 1 */
 
@@ -101,6 +100,11 @@ int main(void)
   MX_TIM6_Init();
   MX_TIM3_Init();
   /* USER CODE BEGIN 2 */
+
+    HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_4);
+
+  HAL_TIM_IC_Start_IT(&htim3, TIM_CHANNEL_1);
+  HAL_TIM_IC_Start_IT(&htim3, TIM_CHANNEL_2);
 
   /* USER CODE END 2 */
 
@@ -178,26 +182,22 @@ void HAL_TIM_IC_CaptureCallback(TIM_HandleTypeDef *htim)
         if (htim->Channel == HAL_TIM_ACTIVE_CHANNEL_1)      // 上升沿
         {
             now = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_1);
-            if (last_edge_was_rise)
-            {
-                // 两个上升沿之间 = 周期
-                period = now - last_edge_val;
+        
+                low = now - last_edge_low;
                 
-            }
-            last_edge_val = now;
-            last_edge_was_rise = 1;
+            last_edge_high = now;
+    
         }
         else if (htim->Channel == HAL_TIM_ACTIVE_CHANNEL_2) // 下降沿
         {
             now = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_2);
-            if (last_edge_was_rise)
-            {
+         
                 // 上升沿到下降沿 = 高电平时间
-                uint16_t high = now - last_edge_val;
+                high = now - last_edge_high;
+                period = high + low; // 计算周期
                 duty = (float)high / period * 100; // 计算占空比
-            }
-            last_edge_val = now;
-            last_edge_was_rise = 0;
+                
+            last_edge_low = now;
         }
     }
 }
