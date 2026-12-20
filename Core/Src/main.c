@@ -142,6 +142,20 @@ void SystemClock_Config(void)
 
 /* USER CODE BEGIN 4 */
 
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+{
+
+  static int PC8_state = 0;
+  static int PC8_last_state = 0;
+    if (GPIO_Pin == GPIO_PIN_8) {
+            PC8_state = HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_8);
+    }
+    if (PC8_state != PC8_last_state && PC8_state == GPIO_PIN_SET) {
+        HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_12);
+        PC8_last_state = PC8_state; //update last state
+    }
+}
+
 /* USER CODE END 4 */
 
 /**
