@@ -23,7 +23,9 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "usart.h"
+#include <stdio.h>
+#include <string.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -63,6 +65,21 @@ float duty = 0;
 int high = 0;
 int low = 0;
 
+static void VOFA_JustFloat(UART_HandleTypeDef *huart)
+{
+    float data[2];
+    const uint8_t tail[4] = {0x00, 0x00, 0x80, 0x7f};
+    uint8_t packet[sizeof(data) + sizeof(tail)];
+
+    data[0] = duty;                       // 通道 0：占空比，单位 %
+    data[1] = (float)period / 72.0f;     // 通道 1：周期，单位 us
+
+    memcpy(packet, data, sizeof(data));
+    memcpy(packet + sizeof(data), tail, sizeof(tail));
+
+    HAL_UART_Transmit(huart, packet, sizeof(packet), 50U);
+}
+
 /* USER CODE END 0 */
 
 /**
@@ -98,9 +115,10 @@ int main(void)
   MX_TIM2_Init();
   MX_TIM6_Init();
   MX_TIM3_Init();
+  MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
 
-    HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_4);
+  HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_4);
 
   HAL_TIM_IC_Start_IT(&htim3, TIM_CHANNEL_1);
   HAL_TIM_IC_Start_IT(&htim3, TIM_CHANNEL_2);
@@ -112,8 +130,18 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
+    
 
     /* USER CODE BEGIN 3 */
+
+      static uint32_t last_send = 0;
+
+      if (HAL_GetTick() - last_send >= 50U && period != 0U)
+      {
+          last_send = HAL_GetTick();
+
+          VOFA_JustFloat(&huart1);
+      }
   }
   /* USER CODE END 3 */
 }
