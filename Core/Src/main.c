@@ -58,8 +58,7 @@ void SystemClock_Config(void);
 
 static uint16_t last_edge_high = 0;
 static uint16_t last_edge_low = 0;
-static uint8_t  last_edge_was_rise = 0;
-uint16_t period = 0;
+uint32_t period = 0;
 float duty = 0;
 int high = 0;
 int low = 0;
@@ -183,7 +182,7 @@ void HAL_TIM_IC_CaptureCallback(TIM_HandleTypeDef *htim)
         {
             now = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_1);
         
-                low = now - last_edge_low;
+                low = (uint16_t)(now - last_edge_low);
                 
             last_edge_high = now;
     
@@ -193,12 +192,16 @@ void HAL_TIM_IC_CaptureCallback(TIM_HandleTypeDef *htim)
             now = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_2);
          
                 // 上升沿到下降沿 = 高电平时间
-                high = now - last_edge_high;
-                period = high + low; // 计算周期
-                duty = (float)high / period * 100; // 计算占空比
+                high = (uint16_t)(now - last_edge_high);
                 
             last_edge_low = now;
+
+          if(high + low > 0) {
+            period = high + low;
+            duty = (float)high / (float)period * 100.0f;
+          }
         }
+
     }
 }
 
