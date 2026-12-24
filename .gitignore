@@ -1,1 +1,19 @@
-build
+# Local and reusable configuration
+cmake/local-tools.cmake
+STM32_CMake_Template/
+
+# CMake, build, and compiler output
+build/
+CMakeFiles/
+compile_commands.json
+.vscode/compile_commands.json
+
+# Binary, map, and stack files
+*.elf
+*.map
+*.bin
+*.hex
+*.su
+*.o
+*.obj
+*.dep
