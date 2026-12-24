@@ -1,7 +1,6 @@
 {
   "version": "0.2.0",
   "configurations": [
-    
     {
       "type": "stlinkgdbtarget",
       "request": "launch",
@@ -12,18 +11,17 @@
       "runEntry": "main",
       "imagesAndSymbols": [
         {
-          "imageFileName": "${command:st-stm32-ide-debug-launch.get-projects-binary-from-context1}"
+          "imageFileName": "${command:cmake.launchTargetPath}"
         }
       ]
     },
-    
     {
       "name": "STM32F103 + DAPLink",
       "type": "cortex-debug",
       "request": "launch",
       "servertype": "openocd",
       "cwd": "${workspaceFolder}",
-      "executable": "${workspaceFolder}/build/Debug/LED_control.elf",
+      "executable": "${command:cmake.launchTargetPath}",
       "configFiles": [
         "interface/cmsis-dap.cfg",
         "target/stm32f1x.cfg"

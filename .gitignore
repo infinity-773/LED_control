@@ -1,0 +1,19 @@
+# Personal or reusable local template; not part of this project repository
+cmake/local-tools.cmake
+STM32_CMake_Template/
+
+# CMake and compiler output
+build/
+CMakeFiles/
+compile_commands.json
+.vscode/compile_commands.json
+
+# ELF, map and stack usage files
+*.elf
+*.map
+*.bin
+*.hex
+*.su
+*.o
+*.obj
+*.dep
