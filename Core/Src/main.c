@@ -18,7 +18,10 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "adc.h"
+#include "dma.h"
 #include "tim.h"
+#include "usart.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
@@ -35,6 +38,10 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
+#define ADC_BUF_SIZE 100U
+#define TX_FRAME_SIZE 12U
+#define TX_FRAMES_PER_HALF ((ADC_BUF_SIZE / 4U) - 1U)
+#define TX_QUEUE_SIZE (TX_FRAMES_PER_HALF + 1U)
 
 /* USER CODE END PD */
 
@@ -58,26 +65,73 @@ void SystemClock_Config(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 
-static uint16_t last_edge_high = 0;
-static uint16_t last_edge_low = 0;
-uint32_t period = 0;
-float duty = 0;
-int high = 0;
-int low = 0;
+volatile uint8_t sw_event = 0;
+uint16_t adc_dma_buf[ADC_BUF_SIZE];
+volatile uint8_t isHalf =0;
+volatile uint8_t isFull = 0;
+uint8_t hasStarted = 0;
 
-static void VOFA_JustFloat(UART_HandleTypeDef *huart)
+static uint8_t tx_queue[TX_QUEUE_SIZE][TX_FRAME_SIZE];
+static uint8_t tx_active[TX_FRAME_SIZE];
+static volatile uint8_t tx_head = 0;
+static volatile uint8_t tx_tail = 0;
+static volatile uint8_t tx_busy = 0;
+static volatile uint8_t tx_done = 0;
+
+static uint8_t TX_NextIndex(uint8_t index)
 {
-    float data[2];
-    const uint8_t tail[4] = {0x00, 0x00, 0x80, 0x7f};
-    uint8_t packet[sizeof(data) + sizeof(tail)];
+  return (uint8_t)((index + 1U) % TX_QUEUE_SIZE);
+}
 
-    data[0] = duty;                       // 通道 0：占空比，单位 %
-    data[1] = (float)period / 72.0f;     // 通道 1：周期，单位 us
+static void VOFA_QueueLatestHalf(const uint16_t *samples)
+{
+  const uint8_t frame_tail[4] = {0x00, 0x00, 0x80, 0x7f};
+  uint8_t index;
 
-    memcpy(packet, data, sizeof(data));
-    memcpy(packet + sizeof(data), tail, sizeof(tail));
+  tx_head = tx_tail;
+  index = tx_head;
 
-    HAL_UART_Transmit(huart, packet, sizeof(packet), 50U);
+  for (uint32_t frame = 0; frame < TX_FRAMES_PER_HALF; frame++)
+  {
+    float data[2] = {
+      (float)samples[frame * 2U],
+      (float)samples[frame * 2U + 1U]
+    };
+
+    memcpy(tx_queue[index], data, sizeof(data));
+    memcpy(tx_queue[index] + sizeof(data), frame_tail, sizeof(frame_tail));
+    index = TX_NextIndex(index);
+  }
+
+  tx_head = index;
+}
+
+static void VOFA_TxService(void)
+{
+  HAL_StatusTypeDef status;
+
+  if (tx_done)
+  {
+    tx_done = 0;
+    tx_busy = 0;
+  }
+
+  if (tx_busy || (tx_tail == tx_head))
+  {
+    return;
+  }
+
+  memcpy(tx_active, tx_queue[tx_tail], TX_FRAME_SIZE);
+  tx_busy = 1;
+  status = HAL_UART_Transmit_DMA(&huart1, tx_active, TX_FRAME_SIZE);
+  if (status == HAL_OK)
+  {
+    tx_tail = TX_NextIndex(tx_tail);
+  }
+  else
+  {
+    tx_busy = 0;
+  }
 }
 
 /* USER CODE END 0 */
@@ -112,16 +166,13 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
+  MX_DMA_Init();
   MX_TIM2_Init();
   MX_TIM6_Init();
   MX_TIM3_Init();
   MX_USART1_UART_Init();
+  MX_ADC1_Init();
   /* USER CODE BEGIN 2 */
-
-  HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_4);
-
-  HAL_TIM_IC_Start_IT(&htim3, TIM_CHANNEL_1);
-  HAL_TIM_IC_Start_IT(&htim3, TIM_CHANNEL_2);
 
   /* USER CODE END 2 */
 
@@ -130,18 +181,38 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-    
 
     /* USER CODE BEGIN 3 */
 
-      static uint32_t last_send = 0;
-
-      if (HAL_GetTick() - last_send >= 50U && period != 0U)
-      {
-          last_send = HAL_GetTick();
-
-          VOFA_JustFloat(&huart1);
+    if(sw_event){
+      HAL_GPIO_WritePin(GPIOC,GPIO_PIN_12,GPIO_PIN_SET);
+      if(!hasStarted){
+        HAL_ADC_Start_DMA(&hadc1, (uint32_t*)adc_dma_buf, ADC_BUF_SIZE);
+        HAL_TIM_Base_Start(&htim3);
+        hasStarted = 1;
       }
+
+      if(isHalf){
+        isHalf = 0;
+        VOFA_QueueLatestHalf(&adc_dma_buf[0]);
+      }
+
+      if(isFull){
+        isFull = 0;
+        VOFA_QueueLatestHalf(&adc_dma_buf[ADC_BUF_SIZE / 2U]);
+      }
+
+      VOFA_TxService();
+
+    }else{
+      if(hasStarted){
+        HAL_ADC_Stop_DMA(&hadc1);
+        HAL_TIM_Base_Stop(&htim3);
+        hasStarted = 0;
+      }
+      HAL_GPIO_WritePin(GPIOC,GPIO_PIN_12,GPIO_PIN_RESET);
+    }
+      
   }
   /* USER CODE END 3 */
 }
@@ -154,6 +225,7 @@ void SystemClock_Config(void)
 {
   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+  RCC_PeriphCLKInitTypeDef PeriphClkInit = {0};
 
   /** Initializes the RCC Oscillators according to the specified parameters
   * in the RCC_OscInitTypeDef structure.
@@ -183,6 +255,12 @@ void SystemClock_Config(void)
   {
     Error_Handler();
   }
+  PeriphClkInit.PeriphClockSelection = RCC_PERIPHCLK_ADC;
+  PeriphClkInit.AdcClockSelection = RCC_ADCPCLK2_DIV6;
+  if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInit) != HAL_OK)
+  {
+    Error_Handler();
+  }
 }
 
 /* USER CODE BEGIN 4 */
@@ -190,15 +268,16 @@ void SystemClock_Config(void)
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 {
 
-  static int PC8_state = 0;
-  static int PC8_last_state = 0;
-    if (GPIO_Pin == GPIO_PIN_8) {
-            PC8_state = HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_8);
+    if (GPIO_Pin == GPIO_PIN_12) {
+
+      if(HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_12)){
+        sw_event =1;
+      } else{
+        sw_event =0;
+      }
+            
     }
-    if (PC8_state != PC8_last_state && PC8_state == GPIO_PIN_SET) {
-        HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_12);
-        PC8_last_state = PC8_state; //update last state
-    }
+
 }
 
 void HAL_TIM_IC_CaptureCallback(TIM_HandleTypeDef *htim)
@@ -208,30 +287,42 @@ void HAL_TIM_IC_CaptureCallback(TIM_HandleTypeDef *htim)
         uint16_t now = 0;
         if (htim->Channel == HAL_TIM_ACTIVE_CHANNEL_1)      // 上升沿
         {
-            now = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_1);
-        
-                low = (uint16_t)(now - last_edge_low);
-                
-            last_edge_high = now;
+
     
         }
         else if (htim->Channel == HAL_TIM_ACTIVE_CHANNEL_2) // 下降沿
         {
-            now = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_2);
-         
-                // 上升沿到下降沿 = 高电平时间
-                high = (uint16_t)(now - last_edge_high);
-                
-            last_edge_low = now;
 
-          if(high + low > 0) {
-            period = high + low;
-            duty = (float)high / (float)period * 100.0f;
-          }
+
+
         }
 
     }
 }
+
+void HAL_ADC_ConvHalfCpltCallback(ADC_HandleTypeDef* hadc)
+{
+    if (hadc->Instance == ADC1)
+    {
+        isHalf = 1;
+    }
+}
+
+void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef* hadc)
+{
+    if (hadc->Instance == ADC1)
+    {
+        isFull = 1;
+    }
+}
+
+  void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)
+  {
+    if (huart->Instance == USART1)
+    {
+      tx_done = 1;
+    }
+  }
 
 /* USER CODE END 4 */
 
