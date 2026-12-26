@@ -39,6 +39,10 @@
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
 #define ADC_BUF_SIZE 100U
+#define ADC_COUNTS 4095.0f
+#define VREFINT_MV 1200.0f
+#define TEMP_SENSOR_V25_MV 1430.0f
+#define TEMP_SENSOR_SLOPE_MV_PER_C 4.3f
 #define TX_FRAME_SIZE 12U
 #define TX_FRAMES_PER_HALF ((ADC_BUF_SIZE / 4U) - 1U)
 #define TX_QUEUE_SIZE (TX_FRAMES_PER_HALF + 1U)
@@ -66,7 +70,7 @@ void SystemClock_Config(void);
 /* USER CODE BEGIN 0 */
 
 volatile uint8_t sw_event = 0;
-uint16_t adc_dma_buf[ADC_BUF_SIZE];
+volatile uint16_t adc_dma_buf[ADC_BUF_SIZE];
 volatile uint8_t isHalf =0;
 volatile uint8_t isFull = 0;
 uint8_t hasStarted = 0;
@@ -83,7 +87,7 @@ static uint8_t TX_NextIndex(uint8_t index)
   return (uint8_t)((index + 1U) % TX_QUEUE_SIZE);
 }
 
-static void VOFA_QueueLatestHalf(const uint16_t *samples)
+static void VOFA_QueueLatestHalf(const volatile uint16_t *samples)
 {
   const uint8_t frame_tail[4] = {0x00, 0x00, 0x80, 0x7f};
   uint8_t index;
@@ -93,10 +97,23 @@ static void VOFA_QueueLatestHalf(const uint16_t *samples)
 
   for (uint32_t frame = 0; frame < TX_FRAMES_PER_HALF; frame++)
   {
+    const uint16_t temp_raw = samples[frame * 2U] >> 4;
+    const uint16_t vref_raw = samples[frame * 2U + 1U] >> 4;
+    float temp_sensor_mv;
     float data[2] = {
-      (float)samples[frame * 2U],
-      (float)samples[frame * 2U + 1U]
+      0.0f,
+      0.0f
     };
+
+    if (vref_raw == 0U)
+    {
+      continue;
+    }
+
+    temp_sensor_mv = (float)temp_raw * VREFINT_MV / (float)vref_raw;
+    data[0] = VREFINT_MV * ADC_COUNTS / (float)vref_raw / 1000.0f;
+    data[1] = ((TEMP_SENSOR_V25_MV - temp_sensor_mv) /
+               TEMP_SENSOR_SLOPE_MV_PER_C) + 23.0f;
 
     memcpy(tx_queue[index], data, sizeof(data));
     memcpy(tx_queue[index] + sizeof(data), frame_tail, sizeof(frame_tail));
@@ -172,6 +189,10 @@ int main(void)
   MX_TIM3_Init();
   MX_USART1_UART_Init();
   MX_ADC1_Init();
+  if (HAL_ADCEx_Calibration_Start(&hadc1) != HAL_OK)
+  {
+    Error_Handler();
+  }
   /* USER CODE BEGIN 2 */
 
   /* USER CODE END 2 */
