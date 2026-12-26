@@ -18,7 +18,9 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "dma.h"
 #include "tim.h"
+#include "usart.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
@@ -35,7 +37,6 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -58,26 +59,41 @@ void SystemClock_Config(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 
-static uint16_t last_edge_high = 0;
-static uint16_t last_edge_low = 0;
-uint32_t period = 0;
-float duty = 0;
-int high = 0;
-int low = 0;
+static volatile uint16_t last_edge_high = 0;
+static volatile uint32_t period = 0;
+static volatile float duty = 0;
+static volatile uint16_t high = 0;
+static volatile uint8_t tx_busy = 0;
+static uint8_t tx_buffer_index = 0;
+static uint8_t tx_packet[2][12];
 
-static void VOFA_JustFloat(UART_HandleTypeDef *huart)
+static void VOFA_JustFloat_DMA(UART_HandleTypeDef *huart,
+                               float duty_percent,
+                               float period_us)
 {
-    float data[2];
+    float data[2] = {duty_percent, period_us};
     const uint8_t tail[4] = {0x00, 0x00, 0x80, 0x7f};
-    uint8_t packet[sizeof(data) + sizeof(tail)];
+    uint8_t *packet = tx_packet[tx_buffer_index];
+    HAL_StatusTypeDef status;
 
-    data[0] = duty;                       // 通道 0：占空比，单位 %
-    data[1] = (float)period / 72.0f;     // 通道 1：周期，单位 us
+    if (tx_busy)
+    {
+        return;
+    }
 
     memcpy(packet, data, sizeof(data));
     memcpy(packet + sizeof(data), tail, sizeof(tail));
 
-    HAL_UART_Transmit(huart, packet, sizeof(packet), 50U);
+    tx_busy = 1;
+    status = HAL_UART_Transmit_DMA(huart, packet, sizeof(packet));
+    if (status == HAL_OK)
+    {
+        tx_buffer_index ^= 1U;
+    }
+    else
+    {
+        tx_busy = 0;
+    }
 }
 
 /* USER CODE END 0 */
@@ -112,6 +128,7 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
+  MX_DMA_Init();
   MX_TIM2_Init();
   MX_TIM6_Init();
   MX_TIM3_Init();
@@ -122,6 +139,7 @@ int main(void)
 
   HAL_TIM_IC_Start_IT(&htim3, TIM_CHANNEL_1);
   HAL_TIM_IC_Start_IT(&htim3, TIM_CHANNEL_2);
+  
 
   /* USER CODE END 2 */
 
@@ -130,18 +148,9 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-    
 
     /* USER CODE BEGIN 3 */
 
-      static uint32_t last_send = 0;
-
-      if (HAL_GetTick() - last_send >= 50U && period != 0U)
-      {
-          last_send = HAL_GetTick();
-
-          VOFA_JustFloat(&huart1);
-      }
   }
   /* USER CODE END 3 */
 }
@@ -209,29 +218,32 @@ void HAL_TIM_IC_CaptureCallback(TIM_HandleTypeDef *htim)
         if (htim->Channel == HAL_TIM_ACTIVE_CHANNEL_1)      // 上升沿
         {
             now = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_1);
-        
-                low = (uint16_t)(now - last_edge_low);
-                
+
+                period = (uint16_t)(now - last_edge_high);
+
+                          VOFA_JustFloat_DMA(&huart1, duty, (float)period / 72.0f);
             last_edge_high = now;
     
         }
         else if (htim->Channel == HAL_TIM_ACTIVE_CHANNEL_2) // 下降沿
         {
             now = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_2);
-         
-                // 上升沿到下降沿 = 高电平时间
                 high = (uint16_t)(now - last_edge_high);
-                
-            last_edge_low = now;
-
-          if(high + low > 0) {
-            period = high + low;
-            duty = (float)high / (float)period * 100.0f;
-          }
+                    duty = (float)high / (float)period;
+                    VOFA_JustFloat_DMA(&huart1, duty, (float)period / 72.0f);     
+            
         }
 
     }
 }
+
+  void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)
+  {
+    if (huart->Instance == USART1)
+    {
+      tx_busy = 0;
+    }
+  }
 
 /* USER CODE END 4 */
 
