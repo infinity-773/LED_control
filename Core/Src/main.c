@@ -82,7 +82,7 @@ static void VOFA_JustFloat_DMA(UART_HandleTypeDef *huart,
     memcpy(packet + sizeof(data), tail, sizeof(tail));
 
     tx_busy = 1;
-    status = HAL_UART_Transmit_DMA(huart, packet, sizeof(packet));
+    status = HAL_UART_Transmit_DMA(huart, packet, sizeof(float )*2 + sizeof(tail));
     if (status == HAL_OK)
     {
         tx_buffer_index ^= 1U;
