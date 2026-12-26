@@ -37,6 +37,8 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
+#define IC_CAPTURE_DIV 8U
+#define PWM_AVG_SAMPLES 64U
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -59,10 +61,6 @@ void SystemClock_Config(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 
-static volatile uint16_t last_edge_high = 0;
-static volatile uint32_t period = 0;
-static volatile float duty = 0;
-static volatile uint16_t high = 0;
 static volatile uint8_t tx_busy = 0;
 static uint8_t tx_buffer_index = 0;
 static uint8_t tx_packet[2][12];
@@ -212,6 +210,13 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 
 void HAL_TIM_IC_CaptureCallback(TIM_HandleTypeDef *htim)
 {
+  static uint16_t last_rising_capture = 0;
+  static uint8_t have_rising_capture = 0;
+  static uint32_t period_group_count = 0;
+  static uint32_t high_sample_count = 0;
+  static uint64_t period_sum_ticks = 0;
+  static uint64_t high_sum_ticks = 0;
+
     if (htim->Instance == TIM3)
     {
         uint16_t now = 0;
@@ -219,19 +224,46 @@ void HAL_TIM_IC_CaptureCallback(TIM_HandleTypeDef *htim)
         {
             now = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_1);
 
-                period = (uint16_t)(now - last_edge_high);
-
-                          VOFA_JustFloat_DMA(&huart1, duty, (float)period / 72.0f);
-            last_edge_high = now;
+          if (have_rising_capture)
+          {
+            period_sum_ticks += (uint16_t)(now - last_rising_capture);
+            period_group_count++;
+          }
+          last_rising_capture = now;
+          have_rising_capture = 1;
     
         }
         else if (htim->Channel == HAL_TIM_ACTIVE_CHANNEL_2) // 下降沿
         {
             now = HAL_TIM_ReadCapturedValue(htim, TIM_CHANNEL_2);
-                high = (uint16_t)(now - last_edge_high);
-                    duty = (float)high / (float)period;
-                    VOFA_JustFloat_DMA(&huart1, duty, (float)period / 72.0f);     
-            
+
+          if (have_rising_capture && period_group_count > high_sample_count)
+          {
+            high_sum_ticks += (uint16_t)(now - last_rising_capture);
+            high_sample_count++;
+          }
+
+          if (period_group_count >= PWM_AVG_SAMPLES &&
+            high_sample_count >= PWM_AVG_SAMPLES)
+          {
+            const float average_period_ticks =
+              (float)period_sum_ticks / (PWM_AVG_SAMPLES * IC_CAPTURE_DIV);
+            const float average_high_ticks =
+              (float)high_sum_ticks / PWM_AVG_SAMPLES;
+
+            if (average_period_ticks > 0.0f)
+            {
+              const float average_duty_percent =
+                average_high_ticks * 100.0f / average_period_ticks;
+              const float average_period_us = average_period_ticks / 72.0f;
+              VOFA_JustFloat_DMA(&huart1, average_duty_percent, average_period_us);
+            }
+
+            period_group_count = 0;
+            high_sample_count = 0;
+            period_sum_ticks = 0;
+            high_sum_ticks = 0;
+          }
         }
 
     }
