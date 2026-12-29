@@ -13,23 +13,6 @@
 └── README.md
 ```
 
-## 依赖与编译
-
-- Ubuntu/Linux、CMake 3.16+
-- 支持 C++17 的编译器
-- OpenCV 4（`core`、`imgproc`、`video`、`videoio`、`highgui`）
-
-```bash
-cmake -S . -B build
-cmake --build build -j
-```
-
-## 运行
-
-```bash
-# 默认摄像头 0，跟踪绿色物体
-./build/project
-
 # 指定摄像头编号与检测策略
 ./build/project 1 motion
 ./build/project 0 color
