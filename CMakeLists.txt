@@ -8,12 +8,12 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 find_package(OpenCV 4 REQUIRED COMPONENTS core imgproc video videoio highgui)
 # 添加库源文件
 add_library(vision
-    lib/CameraTracker.cpp
-    lib/ColorBlobDetector.cpp
-    lib/Detection.cpp
-    lib/MotionDetector.cpp
-    lib/detail/ContourUtils.cpp
-    lib/RingDetection.cpp
+    src/CameraTracker.cpp
+    src/ColorBlobDetector.cpp
+    src/Detection.cpp
+    src/MotionDetector.cpp
+    src/detail/ContourUtils.cpp
+    src/RingDetector.cpp
 )
 target_include_directories(vision
     PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include ${OpenCV_INCLUDE_DIRS}
